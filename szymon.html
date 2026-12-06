@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Szymon Antkowiak — Project Manager</title>
+<meta name="description" content="Szymon Antkowiak — Project Manager z 8+ letnim doświadczeniem we wdrożeniach platform i integracjach systemów.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14213D;
+    --navy-soft:#24365E;
+    --sun:#FFB627;
+    --coral:#FF6B4A;
+    --mint:#2EC4B6;
+    --bg:#FFFDF8;
+    --tint:#F3F7F6;
+    --ink:#1B2236;
+    --ink-soft:#505A70;
+    --line:rgba(20,33,61,0.12);
+    --max:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:17px;line-height:1.6;}
+  h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;color:var(--navy);line-height:1.1;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--coral);outline-offset:3px;}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,253,248,0.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;color:var(--navy);font-size:1.1rem;}
+  .brand svg{width:36px;height:36px;}
+  nav ul{list-style:none;display:flex;gap:24px;margin:0;padding:0;}
+  nav ul a{text-decoration:none;color:var(--ink);font-weight:500;font-size:0.93rem;}
+  nav ul a:hover{color:var(--coral);}
+
+  /* HERO */
+  .hero{position:relative;background:var(--navy);color:#fff;padding:96px 0 110px;overflow:hidden;}
+  .hero .sun{position:absolute;right:-90px;top:-90px;width:380px;height:380px;border-radius:50%;background:var(--sun);opacity:.95;}
+  .hero .ring{position:absolute;right:60px;bottom:-120px;width:300px;height:300px;border-radius:50%;border:34px solid var(--mint);opacity:.85;}
+  .hero .wrap{position:relative;z-index:2;}
+  .eyebrow{display:inline-block;background:rgba(255,255,255,.12);color:var(--sun);padding:6px 14px;border-radius:100px;font-size:.85rem;font-weight:600;margin-bottom:22px;}
+  .hero h1{color:#fff;font-weight:800;font-size:clamp(2.6rem,7vw,5rem);letter-spacing:-.02em;}
+  .hero h1 em{font-style:normal;color:var(--sun);}
+  .hero p{max-width:560px;margin:22px 0 32px;font-size:1.15rem;color:#D8DEEC;}
+  .btn{display:inline-block;background:var(--coral);color:#fff;text-decoration:none;padding:14px 26px;border-radius:100px;font-weight:600;transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.4);margin-left:10px;}
+
+  /* SECTIONS */
+  section{padding:84px 0;}
+  section.alt{background:var(--tint);}
+  .head{margin-bottom:42px;}
+  .head .tag{color:var(--coral);font-weight:600;font-size:.9rem;margin-bottom:8px;display:block;}
+  .head h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;}
+
+  /* About */
+  .about{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start;}
+  .about p{font-size:1.1rem;color:var(--ink-soft);margin:0 0 16px;}
+  .about p:first-child{font-size:1.3rem;color:var(--ink);font-weight:500;}
+  .facts{display:grid;gap:14px;}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;}
+  .fact strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:2rem;color:var(--navy);}
+  .fact span{color:var(--ink-soft);font-size:.93rem;}
+  .fact:nth-child(1){border-top:5px solid var(--sun);}
+  .fact:nth-child(2){border-top:5px solid var(--mint);}
+  .fact:nth-child(3){border-top:5px solid var(--coral);}
+
+  /* Experience timeline */
+  .job{display:grid;grid-template-columns:200px 1fr;gap:36px;padding:34px 0;border-top:1px solid var(--line);}
+  .job:first-of-type{border-top:0;padding-top:0;}
+  .job .when{color:var(--coral);font-weight:600;font-size:.95rem;}
+  .job h3{font-size:1.5rem;font-weight:700;}
+  .job .company{color:var(--ink-soft);margin:4px 0 16px;font-weight:500;}
+  .job ul{margin:0;padding-left:20px;color:var(--ink-soft);}
+  .job li{margin-bottom:7px;}
+
+  /* Skills */
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+  .group{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;}
+  .group h3{font-size:1.15rem;margin-bottom:16px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chips span{background:var(--tint);border-radius:100px;padding:6px 14px;font-size:.88rem;color:var(--navy);font-weight:500;}
+
+  /* Projects */
+  .project{background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px;margin-bottom:26px;position:relative;overflow:hidden;}
+  .project::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--c,var(--sun));}
+  .project .num{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;color:var(--c,var(--sun));font-size:1rem;}
+  .project h3{font-size:1.55rem;font-weight:700;margin:6px 0 16px;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+  .meta span{background:var(--tint);border-radius:8px;padding:5px 12px;font-size:.84rem;color:var(--ink-soft);}
+  .meta b{color:var(--navy);font-weight:600;}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+  .project h4{margin:0 0 8px;font-family:'Bricolage Grotesque',sans-serif;font-size:1rem;color:var(--navy);}
+  .project p{margin:0 0 18px;color:var(--ink-soft);}
+  .project ul{margin:0;padding-left:20px;color:var(--ink-soft);}
+  .project li{margin-bottom:6px;}
+  .key{margin-top:6px;padding:14px 18px;background:var(--tint);border-radius:12px;font-size:.95rem;color:var(--navy);}
+
+  /* Testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;}
+  .quote{background:#fff;border-radius:20px;padding:32px;border:1px solid var(--line);display:flex;flex-direction:column;}
+  .quote .mark{font-family:'Bricolage Grotesque',sans-serif;font-size:3.4rem;line-height:.6;color:var(--sun);}
+  .quote blockquote{margin:14px 0 22px;color:var(--ink);font-size:1rem;flex:1;}
+  .quote cite{font-style:normal;font-weight:600;color:var(--navy);display:block;}
+  .quote small{color:var(--ink-soft);}
+
+  /* Contact / footer */
+  .contact{background:var(--navy);color:#fff;text-align:center;padding:84px 0;}
+  .contact h2{color:#fff;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;}
+  .contact p{color:#D8DEEC;margin:14px auto 28px;max-width:480px;}
+  footer{background:var(--navy);color:#9AA6C0;text-align:center;padding:0 0 34px;font-size:.88rem;}
+
+  @media (max-width:760px){
+    section{padding:58px 0;}
+    .about,.cols,.job{grid-template-columns:1fr;}
+    .job{gap:10px;}
+    .hero{padding:64px 0 80px;}
+    .hero .sun{width:240px;height:240px;}
+    nav ul{gap:12px;}
+    nav ul a{font-size:.8rem;}
+    .project{padding:28px 24px;}
+    .btn.ghost{margin:10px 0 0;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" fill="#14213D"/><circle cx="20" cy="20" r="9" fill="#FFB627"/><path d="M8 28C14 22 20 24 32 12" stroke="#2EC4B6" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+      Szymon Antkowiak
+    </a>
+    <ul>
+      <li><a href="#o-mnie">O mnie</a></li>
+      <li><a href="#doswiadczenie">Doświadczenie</a></li>
+      <li><a href="#kompetencje">Kompetencje</a></li>
+      <li><a href="#projekty">Projekty</a></li>
+      <li><a href="#rekomendacje">Rekomendacje</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="sun"></div><div class="ring"></div>
+  <div class="wrap">
+    <span class="eyebrow">Project Manager · 8+ lat doświadczenia</span>
+    <h1>Szymon<br><em>Antkowiak</em></h1>
+    <p>Prowadzę wdrożenia platform i integracje systemów tak, żeby zespół, klient i harmonogram dobiegły do mety razem — z energią i bez zadyszki.</p>
+    <a class="btn" href="#projekty">Zobacz projekty</a>
+    <a class="btn ghost" href="#kontakt">Napisz do mnie</a>
+  </div>
+</header>
+
+<section id="o-mnie">
+  <div class="wrap">
+    <div class="head"><span class="tag">01 — Kim jestem</span><h2>O mnie</h2></div>
+    <div class="about">
+      <div>
+        <p>Project Manager z ponad 8-letnim doświadczeniem w prowadzeniu wdrożeń platform, integracji systemów i inicjatyw IT.</p>
+        <p>Zajmuję się planowaniem harmonogramów, kontrolą budżetu i P&amp;L, zarządzaniem zakresem, zmianą oraz ryzykiem (RAID), a także koordynacją dostawców, podwykonawców i zespołów międzyfunkcyjnych w środowiskach regulowanych.</p>
+        <p>Łączę wiedzę o Scrum, Waterfall, PRINCE2 i PMBOK z praktycznym wykorzystaniem JIRA, MS Project, zaawansowanego Excela oraz narzędzi AI (Copilot, Gemini, Claude).</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><strong>8+</strong><span>lat w zarządzaniu projektami IT</span></div>
+        <div class="fact"><strong>1000+</strong><span>użytkowników obsługiwanych przez wdrażane platformy</span></div>
+        <div class="fact"><strong>7</strong><span>osób w prowadzonym zespole specjalistów</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="doswiadczenie">
+  <div class="wrap">
+    <div class="head"><span class="tag">02 — Ścieżka</span><h2>Doświadczenie</h2></div>
+
+    <div class="job">
+      <div class="when">Sty 2023 – obecnie</div>
+      <div>
+        <h3>Project Manager</h3>
+        <div class="company">SymphonyAI</div>
+        <ul>
+          <li>Prowadzę wdrożenia platform i integracje systemów dla klientów obsługujących 1000+ użytkowników.</li>
+          <li>Dopasowuję plany realizacji do celów biznesowych i oczekiwań kadry C-level w projektach enterprise.</li>
+          <li>Wspieram działania przedsprzedażowe i ofertowe: zakres, założenia kosztowe i nakładowe, ocena ryzyka, uzgodnienia handlowe.</li>
+          <li>Koordynuję rozproszone zespoły międzyfunkcyjne w JIRA, ceremoniach Scrum i zarządzaniu backlogiem.</li>
+          <li>Planuję zgodne z wymogami przejścia na produkcję i koordynuję wdrożenia platform.</li>
+          <li>Prowadzę zespół 7 specjalistów projektowych — równoważę obciążenie i wspieram rozwój.</li>
+          <li>Automatyzuję raportowanie statusów dzięki prompt engineeringowi w Copilot i narzędziach AI, w tym Claude.</li>
+          <li>Prowadzę rejestry RAID: ryzyka, problemy, zależności i harmonogramy w całym cyklu delivery.</li>
+          <li>Wdrożyłem system KYC/AML w jednym z największych banków w Afryce.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Wcześniej</div>
+      <div>
+        <h3>IT Project Manager</h3>
+        <div class="company">Fiberhost (dawniej INEA S.A.)</div>
+        <ul>
+          <li>Napędzałem zmianę organizacyjną i rozwój infrastruktury zgodnie z długoterminową strategią biznesową.</li>
+          <li>Koordynowałem zewnętrznych dostawców i podwykonawców, monitorowałem wyniki, rozwiązywałem eskalacje i pilnowałem terminów oraz jakości.</li>
+          <li>Informowałem kadrę zarządzającą o strategii, ryzykach i ROI na każdym etapie inicjatyw.</li>
+          <li>Przekładałem złożone wymagania biznesowe i techniczne na uporządkowane plany realizacji.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kompetencje">
+  <div class="wrap">
+    <div class="head"><span class="tag">03 — Czym się posługuję</span><h2>Kompetencje</h2></div>
+    <div class="skill-groups">
+      <div class="group"><h3>Zarządzanie projektem</h3><div class="chips"><span>Harmonogramy</span><span>Budżet i P&amp;L</span><span>Zakres</span><span>Zarządzanie zmianą</span><span>RAID</span><span>Wsparcie ofertowe</span></div></div>
+      <div class="group"><h3>Metodyki</h3><div class="chips"><span>Scrum</span><span>Waterfall</span><span>PRINCE2</span><span>PMBOK</span></div></div>
+      <div class="group"><h3>Narzędzia</h3><div class="chips"><span>JIRA</span><span>MS Project</span><span>Advanced Excel</span><span>Confluence</span><span>Copilot</span><span>Gemini</span><span>Claude</span></div></div>
+      <div class="group"><h3>Ludzie i współpraca</h3><div class="chips"><span>Zespoły rozproszone</span><span>Dostawcy i podwykonawcy</span><span>Stakeholderzy C-level</span><span>Mentoring</span><span>Środowiska regulowane</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="projekty">
+  <div class="wrap">
+    <div class="head"><span class="tag">04 — Wybrane realizacje</span><h2>Projekty</h2></div>
+
+    <article class="project" style="--c:var(--coral)">
+      <span class="num">01</span>
+      <h3>Wdrożenie platformy KYC/AML dla sektora bankowego</h3>
+      <div class="meta"><span><b>Branża:</b> Banking &amp; FinTech</span><span><b>Rola:</b> Project Manager</span><span><b>Typ:</b> Digital Transformation / Regulatory Compliance</span><span><b>Narzędzia:</b> JIRA, Scrum, Waterfall, systemy KYC/AML</span></div>
+      <h4>Wyzwanie</h4>
+      <p>Duża instytucja bankowa działająca na rynku afrykańskim potrzebowała wdrożenia nowoczesnego systemu KYC/AML (Know Your Customer / Anti-Money Laundering). Celem było usprawnienie identyfikacji klientów, monitorowania transakcji i spełnienie wymagań regulacyjnych.</p>
+      <div class="cols">
+        <div><h4>Moja odpowiedzialność</h4><ul>
+          <li>Koordynacja wdrożenia od planowania do uruchomienia produkcyjnego.</li>
+          <li>Zarządzanie zakresem, harmonogramem i zależnościami.</li>
+          <li>Współpraca z zespołami technicznymi, biznesowymi i compliance.</li>
+          <li>Identyfikacja ryzyk i zarządzanie zmianami w wymaganiach.</li>
+          <li>Raportowanie postępów i decyzji kadrze wyższego szczebla.</li>
+          <li>Koordynacja testów, środowiska i przejścia na produkcję.</li>
+        </ul></div>
+        <div><h4>Rezultat</h4><p>Przygotowanie i realizacja wdrożenia platformy wspierającej procesy KYC/AML. Projekt uporządkował identyfikację klientów i stworzył podstawy do dalszej automatyzacji operacji compliance.</p></div>
+      </div>
+      <div class="key"><b>Kluczowa kompetencja:</b> zarządzanie złożonymi projektami technologicznymi w środowisku regulowanym.</div>
+    </article>
+
+    <article class="project" style="--c:var(--mint)">
+      <span class="num">02</span>
+      <h3>Wdrożenie platformy enterprise dla ponad 1000 użytkowników</h3>
+      <div class="meta"><span><b>Branża:</b> Enterprise Software</span><span><b>Rola:</b> Project Manager</span><span><b>Typ:</b> Platform Deployment &amp; System Integration</span><span><b>Metodyka:</b> Agile / Scrum</span><span><b>Narzędzia:</b> JIRA, Confluence, MS Project</span></div>
+      <h4>Wyzwanie</h4>
+      <p>Organizacja potrzebowała platformy biznesowej obsługującej ponad 1000 użytkowników. Projekt wymagał koordynacji rozproszonych zespołów, integracji z istniejącym środowiskiem IT i zapewnienia ciągłości działania.</p>
+      <div class="cols">
+        <div><h4>Moja odpowiedzialność</h4><ul>
+          <li>Strategia realizacji i szczegółowy harmonogram.</li>
+          <li>Koordynacja interdyscyplinarnych zespołów.</li>
+          <li>Zarządzanie backlogiem, priorytetami i zależnościami.</li>
+          <li>Monitorowanie budżetu, zakresu i harmonogramu.</li>
+          <li>Spotkania projektowe i przeglądy postępów.</li>
+          <li>Zarządzanie ryzykami, problemami i eskalacjami.</li>
+          <li>Kontrolowane przejście do środowiska produkcyjnego.</li>
+        </ul></div>
+        <div><h4>Rezultat</h4><p>Realizacja kolejnych etapów wdrożenia platformy enterprise z uwzględnieniem wymagań biznesowych, technicznych i operacyjnych. Uporządkowany proces delivery i transparentna komunikacja z interesariuszami.</p></div>
+      </div>
+      <div class="key"><b>Kluczowa kompetencja:</b> zarządzanie wdrożeniami enterprise i koordynacja zespołów rozproszonych.</div>
+    </article>
+
+    <article class="project" style="--c:var(--sun)">
+      <span class="num">03</span>
+      <h3>Transformacja infrastruktury telekomunikacyjnej i optymalizacja procesów dostawców</h3>
+      <div class="meta"><span><b>Branża:</b> Telecommunications / Infrastructure</span><span><b>Rola:</b> IT Project Manager</span><span><b>Typ:</b> Infrastructure Development &amp; Organizational Change</span><span><b>Narzędzia:</b> MS Project, Excel, JIRA, PowerPoint</span></div>
+      <h4>Wyzwanie</h4>
+      <p>Dynamiczny rozwój infrastruktury telekomunikacyjnej wymagał skoordynowania wielu inicjatyw technologicznych i organizacyjnych. Kluczowe było zarządzanie zewnętrznymi dostawcami, utrzymanie harmonogramów i zgodność działań z długoterminową strategią.</p>
+      <div class="cols">
+        <div><h4>Moja odpowiedzialność</h4><ul>
+          <li>Przekładanie celów biznesowych na plany realizacji projektów.</li>
+          <li>Koordynacja dostawców zewnętrznych i podwykonawców.</li>
+          <li>Monitorowanie jakości, terminowości i realizacji zobowiązań.</li>
+          <li>Zarządzanie eskalacjami i rozwiązywanie problemów.</li>
+          <li>Analizy ryzyka i raporty dla kadry zarządzającej.</li>
+          <li>Monitorowanie założeń kosztowych i oczekiwanego ROI.</li>
+          <li>Współpraca z zespołami technicznymi i biznesowymi.</li>
+        </ul></div>
+        <div><h4>Rezultat</h4><p>Uporządkowany model koordynacji inicjatyw infrastrukturalnych, większa przejrzystość realizacji projektów i lepsza kontrola nad pracą zewnętrznych partnerów.</p></div>
+      </div>
+      <div class="key"><b>Kluczowa kompetencja:</b> Vendor Management, Infrastructure Delivery i zarządzanie zmianą organizacyjną.</div>
+    </article>
+  </div>
+</section>
+
+<section id="rekomendacje">
+  <div class="wrap">
+    <div class="head"><span class="tag">05 — Głos współpracowników</span><h2>Rekomendacje</h2></div>
+    <div class="quotes">
+      <div class="quote"><span class="mark">“</span>
+        <blockquote>Szymon wykazał się wyjątkową umiejętnością łączenia perspektywy biznesowej z technologiczną. Potrafił przełożyć skomplikowane wymagania regulacyjne na konkretny plan działania, skutecznie koordynując pracę wielu zespołów. Szczególnie doceniam jego podejście do zarządzania ryzykiem i transparentną komunikację.</blockquote>
+        <cite>Dyrektor ds. Transformacji Cyfrowej</cite><small>Międzynarodowa instytucja finansowa</small></div>
+      <div class="quote"><span class="mark">“</span>
+        <blockquote>Współpraca z Szymonem to przede wszystkim przewidywalność, dobra organizacja i odpowiedzialność. Nawet przy dużej liczbie zależności i zmieniających się priorytetach potrafił utrzymać kontrolę nad realizacją projektu. Jest Project Managerem, który rozumie, że skuteczne delivery wymaga zarówno dyscypliny, jak i elastyczności.</blockquote>
+        <cite>Head of IT Delivery</cite><small>Międzynarodowa firma technologiczna</small></div>
+      <div class="quote"><span class="mark">“</span>
+        <blockquote>Szymon bardzo dobrze odnajduje się w środowisku, w którym trzeba koordynować wielu dostawców i interesariuszy. Doceniam jego samodzielność, umiejętność rozwiązywania problemów oraz koncentrację na celach biznesowych. To profesjonalista, któremu można powierzyć odpowiedzialność za złożone inicjatywy.</blockquote>
+        <cite>Senior Business Stakeholder</cite><small>Sektor telekomunikacyjny</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="contact" id="kontakt">
+  <div class="wrap">
+    <h2>Zróbmy razem coś dobrego</h2>
+    <p>Masz projekt, który potrzebuje spokojnej ręki i dobrej energii? Odezwij się.</p>
+    <!-- UZUPEŁNIJ: wstaw prawdziwy link do LinkedIn lub adres e-mail -->
+    <a class="btn" href="https://www.linkedin.com/in/TWOJ-PROFIL" target="_blank" rel="noopener">Skontaktuj się na LinkedIn</a>
+  </div>
+</div>
+<footer>© <span id="y"></span> Szymon Antkowiak</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
