@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Szymon Antkowiak | Project Manager & Sports Enthusiast</title>
+    <meta name="description" content="Szymon Antkowiak - Project Manager z ponad 8-letnim doświadczeniem w prowadzeniu wdrożeń IT, integracji systemowych i transformacji cyfrowych.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        teal: {
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        },
+                        coral: {
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtelne animacje i płynne przejścia */
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .card-hover {
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #0d9488 0%, #f97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-pattern {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Płynne rozwijanie szczegółów projektów */
+        .project-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        .project-details.open {
+            max-height: 1200px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-coral-500 selection:text-white">
+
+    <!-- STICKY NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo / Name -->
+                <a href="#o-mnie" class="flex items-center space-x-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-coral-500 flex items-center justify-center text-white font-display font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+                        SA
+                    </div>
+                    <span class="font-display font-bold text-lg text-navy-900 tracking-tight">Szymon Antkowiak</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#o-mnie" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-colors">O mnie</a>
+                    <a href="#doswiadczenie" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-colors">Doświadczenie</a>
+                    <a href="#kompetencje" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-colors">Kompetencje</a>
+                    <a href="#projekty" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-colors">Projekty</a>
+                    <a href="#rekomendacje" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-teal-600 hover:bg-slate-100 transition-colors">Rekomendacje</a>
+                    <a href="#wydarzenia" class="ml-2 inline-flex items-center px-4 py-2 rounded-xl text-sm font-semibold text-white bg-coral-500 hover:bg-coral-600 shadow-sm shadow-coral-500/20 transition-all">
+                        <i class="fa-solid fa-bolt mr-1.5 text-xs"></i> Wydarzenia
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Otwórz menu" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="#o-mnie" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-teal-600">O mnie</a>
+            <a href="#doswiadczenie" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-teal-600">Doświadczenie</a>
+            <a href="#kompetencje" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-teal-600">Kompetencje</a>
+            <a href="#projekty" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-teal-600">Projekty</a>
+            <a href="#rekomendacje" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-teal-600">Rekomendacje</a>
+            <a href="#wydarzenia" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-coral-600 bg-coral-50 hover:bg-coral-100">
+                <i class="fa-solid fa-bolt mr-1.5"></i> Wydarzenia
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO / O MNIE -->
+        <section id="o-mnie" class="relative overflow-hidden hero-pattern pt-12 pb-20 lg:pt-20 lg:pb-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Left Column: Intro & Bio -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-teal-500 mr-2 animate-pulse"></span>
+                            Project Manager | 8+ Years of Experience
+                        </div>
+
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-navy-900 tracking-tight leading-tight">
+                            Cześć, jestem <span class="gradient-text">Szymon Antkowiak</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-700 leading-relaxed bg-white/80 backdrop-blur-sm p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <strong class="text-navy-900">PROJECT MANAGER</strong> with 8+ years of experience leading platform deployments, system integrations, and IT initiatives. Experienced in project scheduling, budget and P&amp;L tracking, scope, change, and RAID risk management, as well as coordinating vendors, subcontractors, and cross-functional teams in regulated environments. Combines Scrum, Waterfall, PRINCE2, and PMBOK knowledge with practical use of JIRA, MS Project, Advanced Excel, and AI tools (Copilot, Gemini, Claude).
+                        </p>
+
+                        <!-- Positive & Sports Motto -->
+                        <div class="flex items-start space-x-3.5 bg-gradient-to-r from-coral-50 to-amber-50/60 p-4 rounded-2xl border border-coral-200/70">
+                            <div class="w-10 h-10 rounded-xl bg-coral-500 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                                <i class="fa-solid fa-person-running text-lg"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-navy-900 text-sm uppercase tracking-wider">Energia z pasji do sportu</h2>
+                                <p class="text-sm text-slate-700 mt-0.5">
+                                    Wierzę, że złożone projekty IT przypominają bieg długodystansowy – liczy się dobre tempo, zgrany zespół, przygotowanie na zmiany trasy i radość z każdego osiągniętego kilometra.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <a href="#projekty" class="inline-flex items-center px-6 py-3 rounded-xl font-semibold text-white bg-navy-900 hover:bg-navy-800 shadow-md transition-all">
+                                Zobacz wybrane projekty
+                                <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                            </a>
+                            <a href="#wydarzenia" class="inline-flex items-center px-6 py-3 rounded-xl font-semibold text-coral-600 bg-white border-2 border-coral-200 hover:border-coral-400 hover:bg-coral-50 transition-all">
+                                <i class="fa-regular fa-calendar-check mr-2"></i>
+                                Wydarzenia
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Athletic/Metrics Visual Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-teal-500/10 to-coral-500/10 rounded-bl-full"></div>
+                            
+                            <div class="flex items-center space-x-4 mb-6">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-600 to-navy-900 flex items-center justify-center text-white font-display font-bold text-2xl shadow-md">
+                                    SA
+                                </div>
+                                <div>
+                                    <p class="font-display font-bold text-xl text-navy-900">Szymon Antkowiak</p>
+                                    <p class="text-sm text-teal-600 font-semibold">IT Project Manager</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-navy-900">8+</div>
+                                    <div class="text-xs font-medium text-slate-500 mt-1">Lat doświadczenia w IT</div>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-teal-600">1,000+</div>
+                                    <div class="text-xs font-medium text-slate-500 mt-1">Użytkowników platform</div>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-coral-500">7+</div>
+                                    <div class="text-xs font-medium text-slate-500 mt-1">Specjalistów w zespole</div>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <div class="text-2xl sm:text-3xl font-display font-extrabold text-navy-900">100%</div>
+                                    <div class="text-xs font-medium text-slate-500 mt-1">Zaangażowania &amp; Fair Play</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-100">
+                                <span class="flex items-center"><i class="fa-solid fa-check-circle text-teal-500 mr-1.5"></i> Scrum &amp; Waterfall</span>
+                                <span class="flex items-center"><i class="fa-solid fa-check-circle text-coral-500 mr-1.5"></i> AI-Powered Delivery</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. DOŚWIADCZENIE (EXPERIENCE) -->
+        <section id="doswiadczenie" class="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Ścieżka kariery</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">Doświadczenie (Experience)</h2>
+                    <p class="text-slate-600 mt-3">Zarządzanie projektami technologicznymi, transformacjami i zespołami w dynamicznych środowiskach biznesowych.</p>
+                </div>
+
+                <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-teal-500 before:via-coral-400 before:to-slate-200">
+                    
+                    <!-- Experience 1: SymphonyAI -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-teal-600 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                            <i class="fa-solid fa-rocket text-sm"></i>
+                        </div>
+
+                        <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-slate-50 p-6 sm:p-7 rounded-2xl border border-slate-200 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">Jan 2023 - Present</span>
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">SymphonyAI</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-navy-900 mb-4">PROJECT MANAGER</h3>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start"><i class="fa-solid fa-angle-right text-teal-600 mt-1 mr-2.5 flex-shrink-0"></i><span>Deliver platform deployments and system integrations for clients serving 1,000+ users.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-angle-right text-teal-600 mt-1 mr-2.5 flex-shrink-0"></i><span>Align delivery plans with business outcomes and C-level expectations across enterprise engagements.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-angle-right text-teal-600 mt-1 mr-2.5 flex-shrink-0"></i><span>Support pre-delivery and bid activities through scope definition, effort and cost assumptions, risk assessment, and commercial alignment.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-angle-right text-teal-600 mt-1 mr-2.5 flex-shrink-0"></i><span>Coordinate cross-functional squads across distributed locations using JIRA, Scrum ceremonies, and backlog management.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-angle-right text-teal-600 mt-1 mr-2.5 flex-shrink-0"></i><span>Plan compliant production transitions and coordinate implementation across enterprise platform deployments.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-angle-right text-teal-600 mt-1 mr-2.5 flex-shrink-0"></i><span>Lead a team of 7 project specialists, balancing workloads and mentoring individual growth.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-angle-right text-teal-600 mt-1 mr-2.5 flex-shrink-0"></i><span>Automate status reporting using Copilot prompt engineering and advanced AI tools, including Claude.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-angle-right text-teal-600 mt-1 mr-2.5 flex-shrink-0"></i><span>Manage RAID logs, risks, issues, dependencies, and schedules throughout the delivery life cycle.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-angle-right text-teal-600 mt-1 mr-2.5 flex-shrink-0"></i><span>Implement a KYC/AML system for one of Africa’s largest banks, applying regulatory and financial product understanding.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Experience 2: Fiberhost -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-coral-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                            <i class="fa-solid fa-network-wired text-sm"></i>
+                        </div>
+
+                        <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-slate-50 p-6 sm:p-7 rounded-2xl border border-slate-200 card-hover">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-coral-100 text-coral-800">Infrastructure &amp; Telecom</span>
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Fiberhost (formerly INEA S.A.)</span>
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-navy-900 mb-4">IT PROJECT MANAGER</h3>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start"><i class="fa-solid fa-angle-right text-coral-500 mt-1 mr-2.5 flex-shrink-0"></i><span>Champion organizational change and infrastructure development in line with long-term business strategy.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-angle-right text-coral-500 mt-1 mr-2.5 flex-shrink-0"></i><span>Coordinate third-party vendors and subcontractors, monitor performance, resolve escalations, and maintain schedule and quality alignment.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-angle-right text-coral-500 mt-1 mr-2.5 flex-shrink-0"></i><span>Update senior stakeholders on strategy, risks, and ROI throughout initiative life cycles.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-angle-right text-coral-500 mt-1 mr-2.5 flex-shrink-0"></i><span>Translate complex business and technical requirements into structured delivery plans and actionable roadmaps.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. KOMPETENCJE -->
+        <section id="kompetencje" class="py-16 sm:py-24 bg-slate-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-coral-600">Narzędzia i umiejętności</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">Kompetencje</h2>
+                    <p class="text-slate-600 mt-3">Połączenie sprawdzonych metodyk zarządczych z nowoczesnymi narzędziami AI i praktyką biznesową.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Metodyki -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 card-hover">
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-diagram-project text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy-900 mb-3">Metodyki</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Scrum</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Agile</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Waterfall</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">PRINCE2</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">PMBOK</span>
+                        </div>
+                    </div>
+
+                    <!-- Narzędzia -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 card-hover">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-toolbox text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy-900 mb-3">Narzędzia</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">JIRA</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Confluence</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">MS Project</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Advanced Excel</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">PowerPoint</span>
+                        </div>
+                    </div>
+
+                    <!-- AI & Automatyzacja -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 card-hover">
+                        <div class="w-12 h-12 rounded-xl bg-coral-50 text-coral-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy-900 mb-3">AI &amp; Automatyzacja</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-coral-50 text-coral-700 text-xs font-semibold">Copilot</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-coral-50 text-coral-700 text-xs font-semibold">Gemini</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-coral-50 text-coral-700 text-xs font-semibold">Claude</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Prompt Engineering</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Status Automation</span>
+                        </div>
+                    </div>
+
+                    <!-- Zarządzanie -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 card-hover">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-chart-line text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy-900 mb-3">Zarządzanie</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">P&amp;L &amp; Budget</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">RAID Risk Mgmt</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Vendor Mgmt</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Stakeholders</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Pre-sales &amp; Bids</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Team Lead (7+)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. WYBRANE PROJEKTY -->
+        <section id="projekty" class="py-16 sm:py-24 bg-white border-y border-slate-200/70">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Case Studies</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">Wybrane Projekty</h2>
+                    <p class="text-slate-600 mt-3">Kliknij na wybrany projekt, aby rozwinąć szczegóły dotyczące wyzwania, mojej roli i osiągniętych rezultatów.</p>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Projekt 01 -->
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden card-hover">
+                        <button onclick="toggleProject('proj-1', this)" class="w-full text-left p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 focus:outline-none">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                    <span class="px-2.5 py-1 rounded-md bg-teal-600 text-white text-xs font-bold">01</span>
+                                    <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold">Banking &amp; FinTech</span>
+                                    <span class="text-xs text-slate-500 font-medium">Digital Transformation / Regulatory Compliance</span>
+                                </div>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-navy-900">Wdrożenie platformy KYC/AML dla sektora bankowego</h3>
+                                <p class="text-sm text-slate-600 mt-1"><strong>Narzędzia:</strong> JIRA, Scrum, Waterfall, systemy KYC/AML</p>
+                            </div>
+                            <div class="flex items-center text-teal-600 font-semibold text-sm shrink-0">
+                                <span class="mr-2 toggle-text">Rozwiń szczegóły</span>
+                                <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                            </div>
+                        </button>
+                        <div id="proj-1" class="project-details px-6 sm:px-8 pb-6 sm:pb-8 border-t border-slate-200/80 bg-white">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
+                                <div>
+                                    <h4 class="font-display font-bold text-navy-900 text-sm uppercase tracking-wider mb-2 text-coral-600">Wyzwanie</h4>
+                                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                                        Duża instytucja bankowa działająca na rynku afrykańskim potrzebowała wdrożenia nowoczesnego systemu KYC/AML (Know Your Customer / Anti-Money Laundering). Celem było usprawnienie procesów identyfikacji klientów, monitorowania transakcji i spełnienia wymagań regulacyjnych.
+                                    </p>
+                                    <h4 class="font-display font-bold text-navy-900 text-sm uppercase tracking-wider mb-2 text-teal-600">Rezultat</h4>
+                                    <p class="text-sm text-slate-700 leading-relaxed">
+                                        Przygotowanie i realizacja wdrożenia platformy wspierającej procesy KYC/AML. Projekt pozwolił na uporządkowanie procesów identyfikacji klientów i stworzenie podstaw do dalszej automatyzacji operacji compliance.
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-navy-900 text-sm uppercase tracking-wider mb-2">Moja odpowiedzialność</h4>
+                                    <ul class="space-y-2 text-sm text-slate-700 mb-4">
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-teal-500 mt-1 mr-2"></i>Koordynacja wdrożenia systemu od etapu planowania do uruchomienia produkcyjnego.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-teal-500 mt-1 mr-2"></i>Zarządzanie zakresem, harmonogramem i zależnościami projektowymi.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-teal-500 mt-1 mr-2"></i>Współpraca z zespołami technicznymi, biznesowymi i compliance.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-teal-500 mt-1 mr-2"></i>Identyfikacja ryzyk oraz zarządzanie zmianami w wymaganiach.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-teal-500 mt-1 mr-2"></i>Raportowanie postępów i kluczowych decyzji interesariuszom wyższego szczebla.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-teal-500 mt-1 mr-2"></i>Koordynacja testów, przygotowania środowiska i przejścia na produkcję.</li>
+                                    </ul>
+                                    <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-100 text-xs font-semibold text-teal-900">
+                                        <i class="fa-solid fa-star text-teal-600 mr-1.5"></i> Kluczowa kompetencja: Zarządzanie złożonymi projektami technologicznymi w środowisku regulowanym.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 02 -->
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden card-hover">
+                        <button onclick="toggleProject('proj-2', this)" class="w-full text-left p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 focus:outline-none">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                    <span class="px-2.5 py-1 rounded-md bg-coral-500 text-white text-xs font-bold">02</span>
+                                    <span class="px-3 py-1 rounded-full bg-coral-100 text-coral-800 text-xs font-semibold">Enterprise Software</span>
+                                    <span class="text-xs text-slate-500 font-medium">Platform Deployment &amp; System Integration</span>
+                                </div>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-navy-900">Wdrożenie platformy enterprise dla ponad 1000 użytkowników</h3>
+                                <p class="text-sm text-slate-600 mt-1"><strong>Metodyka &amp; Narzędzia:</strong> Agile / Scrum, JIRA, Confluence, MS Project</p>
+                            </div>
+                            <div class="flex items-center text-coral-600 font-semibold text-sm shrink-0">
+                                <span class="mr-2 toggle-text">Rozwiń szczegóły</span>
+                                <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                            </div>
+                        </button>
+                        <div id="proj-2" class="project-details px-6 sm:px-8 pb-6 sm:pb-8 border-t border-slate-200/80 bg-white">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
+                                <div>
+                                    <h4 class="font-display font-bold text-navy-900 text-sm uppercase tracking-wider mb-2 text-coral-600">Wyzwanie</h4>
+                                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                                        Organizacja potrzebowała wdrożenia platformy biznesowej obsługującej ponad 1000 użytkowników. Projekt wymagał koordynacji rozproszonych zespołów, integracji z istniejącym środowiskiem IT oraz zapewnienia ciągłości działania organizacji.
+                                    </p>
+                                    <h4 class="font-display font-bold text-navy-900 text-sm uppercase tracking-wider mb-2 text-teal-600">Rezultat</h4>
+                                    <p class="text-sm text-slate-700 leading-relaxed">
+                                        Realizacja kolejnych etapów wdrożenia platformy enterprise, z uwzględnieniem wymagań biznesowych, technicznych i operacyjnych. Zapewnienie uporządkowanego procesu delivery oraz transparentnej komunikacji z interesariuszami.
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-navy-900 text-sm uppercase tracking-wider mb-2">Moja odpowiedzialność</h4>
+                                    <ul class="space-y-2 text-sm text-slate-700 mb-4">
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-coral-500 mt-1 mr-2"></i>Opracowanie strategii realizacji i szczegółowego harmonogramu.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-coral-500 mt-1 mr-2"></i>Koordynacja pracy interdyscyplinarnych zespołów projektowych.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-coral-500 mt-1 mr-2"></i>Zarządzanie backlogiem, priorytetami i zależnościami.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-coral-500 mt-1 mr-2"></i>Bieżące monitorowanie budżetu, zakresu i harmonogramu.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-coral-500 mt-1 mr-2"></i>Zarządzanie ryzykami, problemami i eskalacjami.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-coral-500 mt-1 mr-2"></i>Przygotowanie i koordynacja kontrolowanego przejścia do środowiska produkcyjnego.</li>
+                                    </ul>
+                                    <div class="p-3.5 rounded-xl bg-coral-50 border border-coral-100 text-xs font-semibold text-coral-900">
+                                        <i class="fa-solid fa-star text-coral-600 mr-1.5"></i> Kluczowa kompetencja: Zarządzanie wdrożeniami enterprise i koordynacja zespołów rozproszonych.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 03 -->
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden card-hover">
+                        <button onclick="toggleProject('proj-3', this)" class="w-full text-left p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 focus:outline-none">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                    <span class="px-2.5 py-1 rounded-md bg-navy-900 text-white text-xs font-bold">03</span>
+                                    <span class="px-3 py-1 rounded-full bg-slate-200 text-navy-900 text-xs font-semibold">Telecommunications / Infrastructure</span>
+                                    <span class="text-xs text-slate-500 font-medium">Infrastructure Development &amp; Organizational Change</span>
+                                </div>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-navy-900">Transformacja infrastruktury telekomunikacyjnej i optymalizacja procesów dostawców</h3>
+                                <p class="text-sm text-slate-600 mt-1"><strong>Narzędzia:</strong> MS Project, Excel, JIRA, PowerPoint</p>
+                            </div>
+                            <div class="flex items-center text-navy-900 font-semibold text-sm shrink-0">
+                                <span class="mr-2 toggle-text">Rozwiń szczegóły</span>
+                                <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                            </div>
+                        </button>
+                        <div id="proj-3" class="project-details px-6 sm:px-8 pb-6 sm:pb-8 border-t border-slate-200/80 bg-white">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
+                                <div>
+                                    <h4 class="font-display font-bold text-navy-900 text-sm uppercase tracking-wider mb-2 text-coral-600">Wyzwanie</h4>
+                                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                                        Dynamiczny rozwój infrastruktury telekomunikacyjnej wymagał skoordynowania wielu inicjatyw technologicznych i organizacyjnych. Istotnym wyzwaniem było zarządzanie zewnętrznymi dostawcami, utrzymanie harmonogramów oraz zapewnienie zgodności realizowanych działań z długoterminową strategią biznesową.
+                                    </p>
+                                    <h4 class="font-display font-bold text-navy-900 text-sm uppercase tracking-wider mb-2 text-teal-600">Rezultat</h4>
+                                    <p class="text-sm text-slate-700 leading-relaxed">
+                                        Zapewnienie uporządkowanego modelu koordynacji inicjatyw infrastrukturalnych, większej przejrzystości realizacji projektów oraz lepszej kontroli nad pracą zewnętrznych partnerów.
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-navy-900 text-sm uppercase tracking-wider mb-2">Moja odpowiedzialność</h4>
+                                    <ul class="space-y-2 text-sm text-slate-700 mb-4">
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-navy-900 mt-1 mr-2"></i>Przekładanie celów biznesowych na konkretne plany realizacji projektów.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-navy-900 mt-1 mr-2"></i>Koordynacja dostawców zewnętrznych i podwykonawców.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-navy-900 mt-1 mr-2"></i>Monitorowanie jakości, terminowości i realizacji zobowiązań.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-navy-900 mt-1 mr-2"></i>Zarządzanie eskalacjami oraz rozwiązywanie problemów projektowych.</li>
+                                        <li class="flex items-start"><i class="fa-solid fa-check text-navy-900 mt-1 mr-2"></i>Przygotowywanie analiz ryzyka, założeń kosztowych, ROI i raportów dla kadry zarządzającej.</li>
+                                    </ul>
+                                    <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-navy-900">
+                                        <i class="fa-solid fa-star text-navy-900 mr-1.5"></i> Kluczowa kompetencja: Vendor Management, Infrastructure Delivery i zarządzanie zmianą organizacyjną.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. REKOMENDACJE (OPINIE KLIENTÓW) -->
+        <section id="rekomendacje" class="py-16 sm:py-24 bg-slate-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-coral-600">Opinie klientów</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">Rekomendacje</h2>
+                    <p class="text-slate-600 mt-3">Co mówią o współpracy liderzy biznesowi i technologiczni.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="text-teal-500 text-2xl mb-4"><i class="fa-solid fa-quote-left"></i></div>
+                            <p class="text-sm text-slate-700 leading-relaxed italic mb-6">
+                                „Szymon wykazał się wyjątkową umiejętnością łączenia perspektywy biznesowej z technologiczną. Potrafił przełożyć skomplikowane wymagania regulacyjne na konkretny plan działania, skutecznie koordynując pracę wielu zespołów. Szczególnie doceniam jego podejście do zarządzania ryzykiem i transparentną komunikację.”
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100">
+                            <p class="font-display font-bold text-navy-900 text-sm">Dyrektor ds. Transformacji Cyfrowej</p>
+                            <p class="text-xs text-teal-600 font-medium mt-0.5">Międzynarodowa instytucja finansowa</p>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="text-coral-500 text-2xl mb-4"><i class="fa-solid fa-quote-left"></i></div>
+                            <p class="text-sm text-slate-700 leading-relaxed italic mb-6">
+                                „Współpraca z Szymonem to przede wszystkim przewidywalność, dobra organizacja i odpowiedzialność. Nawet przy dużej liczbie zależności i zmieniających się priorytetach potrafił utrzymać kontrolę nad realizacją projektu. Jest Project Managerem, który rozumie, że skuteczne delivery wymaga zarówno dyscypliny, jak i elastyczności.”
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100">
+                            <p class="font-display font-bold text-navy-900 text-sm">Head of IT Delivery</p>
+                            <p class="text-xs text-coral-600 font-medium mt-0.5">Międzynarodowa firma technologiczna</p>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="text-navy-900 text-2xl mb-4"><i class="fa-solid fa-quote-left"></i></div>
+                            <p class="text-sm text-slate-700 leading-relaxed italic mb-6">
+                                „Szymon bardzo dobrze odnajduje się w środowisku, w którym trzeba koordynować wielu dostawców i interesariuszy. Doceniam jego samodzielność, umiejętność rozwiązywania problemów oraz koncentrację na celach biznesowych. To profesjonalista, któremu można powierzyć odpowiedzialność za złożone inicjatywy.”
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100">
+                            <p class="font-display font-bold text-navy-900 text-sm">Senior Business Stakeholder</p>
+                            <p class="text-xs text-slate-500 font-medium mt-0.5">Sektor telekomunikacyjny</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WYDARZENIA BANNER -->
+        <section id="wydarzenia" class="py-14 bg-gradient-to-r from-navy-900 via-slate-800 to-teal-900 text-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-coral-500/20 text-coral-300 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-bolt mr-1.5"></i> Aktywność &amp; Wydarzenia
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold mb-3">Spotkajmy się na projektach i trasach biegowych!</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base mb-6">
+                    Chętnie dzielę się doświadczeniem z zakresu IT Project Managementu, wdrażania narzędzi AI w pracy PM-a oraz łączę świat technologii z pasją do sportu i aktywnego stylu życia.
+                </p>
+                <a href="#o-mnie" class="inline-flex items-center px-6 py-3 rounded-xl font-semibold bg-coral-500 hover:bg-coral-600 text-white shadow-lg transition-all">
+                    <i class="fa-solid fa-arrow-up mr-2 text-sm"></i> Wróć na górę strony
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-900 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+            <div class="text-center md:text-left">
+                <p class="font-display font-bold text-white text-base">Szymon Antkowiak</p>
+                <p class="text-xs text-slate-400 mt-1">Project Manager | Pasja do sportu &amp; nowoczesnych technologii</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-5 text-xs font-medium">
+                <a href="#o-mnie" class="hover:text-white transition-colors">O mnie</a>
+                <a href="#doswiadczenie" class="hover:text-white transition-colors">Doświadczenie</a>
+                <a href="#kompetencje" class="hover:text-white transition-colors">Kompetencje</a>
+                <a href="#projekty" class="hover:text-white transition-colors">Projekty</a>
+                <a href="#rekomendacje" class="hover:text-white transition-colors">Rekomendacje</a>
+            </div>
+            <div class="text-xs text-slate-500">
+                &copy; <span id="current-year"></span> Szymon Antkowiak. Wszelkie prawa zastrzeżone.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Aktualny rok w stopce
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Obsługa menu mobilnego
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Zamykanie menu mobilnego po kliknięciu w link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Rozwijanie i zwijanie szczegółów projektów
+        function toggleProject(id, button) {
+            const details = document.getElementById(id);
+            const icon = button.querySelector('.fa-chevron-down');
+            const text = button.querySelector('.toggle-text');
+
+            details.classList.toggle('open');
+            
+            if (details.classList.contains('open')) {
+                icon.style.transform = 'rotate(180deg)';
+                text.textContent = 'Zwiń szczegóły';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+                text.textContent = 'Rozwiń szczegóły';
+            }
+        }
+    </script>
+</body>
+</html>
